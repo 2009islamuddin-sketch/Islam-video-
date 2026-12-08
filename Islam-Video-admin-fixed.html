@@ -1,0 +1,2057 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Islam Video</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}body{
+  background:#2557c9;
+  color:hwb(0 16% 9%);
+  font-family:Arial,sans-serif;
+  padding-bottom:75px;
+}button{
+  cursor:pointer;
+  font-family:inherit;
+}/* HEADER */header{
+  height:62px;
+  background:#40ff1a;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 17px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  border-bottom:1px solid #222;
+}.logo{
+  font-size:22px;
+  font-weight:bold;
+  letter-spacing:-.5px;
+}.logo-icon{
+  color:#2454f9;
+}.logo span{
+  color:#ff3c5f;
+}.header-right{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}.header-right button{
+  background:none;
+  border:none;
+  color:lab(0% 0 0);
+  padding:8px;
+  position:relative;
+}.header-right svg{
+  width:25px;
+  height:25px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}/* SEARCH */.search-box{
+  display:none;
+  padding:12px;
+  background:#feeeee;
+}.search-box input{
+  width:100%;
+  padding:13px 17px;
+  border-radius:25px;
+  background:#252525;
+  border:1px solid #444;
+  outline:none;
+  color:lab(0% 0 0);
+  font-size:15px;
+}/* PAGES */.page{
+  display:none;
+  min-height:70vh;
+}.page.active{
+  display:block;
+}.heading{
+  padding:18px 15px;
+  font-size:19px;
+  font-weight:bold;
+}/* EMPTY SCREEN */.empty-state{
+  min-height:55vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#888;
+  padding:25px;
+}.empty-icon{
+  width:65px;
+  height:65px;
+  margin-bottom:17px;
+  color:#666;
+}.empty-icon svg{
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}.empty-state h3{
+  color:#ddd;
+  font-size:17px;
+  margin-bottom:8px;
+}.empty-state p{
+  font-size:13px;
+  line-height:1.7;
+}/* HOME VIDEO CARDS */.video-card{
+  width:100%;
+  margin-bottom:20px;
+  position:relative;
+}.thumbnail{
+  width:100%;
+  aspect-ratio:16/9;
+  position:relative;
+  background:#171717;
+  overflow:hidden;
+  cursor:pointer;
+}.thumbnail img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}.video-details{
+  display:flex;
+  align-items:flex-start;
+  padding:12px 14px;
+  gap:11px;
+}.channel-avatar{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#282828;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  font-weight:bold;
+  color:#ff1744;
+}.video-text{
+  flex:1;
+  min-width:0;
+}.video-text h3{
+  font-size:15px;
+  line-height:1.5;
+}.video-text p{
+  font-size:12px;
+  color:#999;
+  margin-top:5px;
+}/* THREE DOT MENU */.video-menu{
+  position:absolute;
+  top:10px;
+  right:10px;
+  z-index:5;
+}.dot-button{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  background:#0009;
+  border:0;
+  color:white;
+  font-size:23px;
+}.menu-popup{
+  display:none;
+  position:absolute;
+  top:40px;
+  right:0;
+  width:155px;
+  background:#252525;
+  border:1px solid #444;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 5px 20px #0009;
+}.menu-popup.show{
+  display:block;
+}.menu-popup button{
+  width:100%;
+  border:0;
+  background:none;
+  color:white;
+  text-align:left;
+  padding:14px;
+  font-size:14px;
+}.menu-popup button:active{
+  background:#444;
+}/* SHORTS */#shortsPage{
+  background:#ffffff;
+}.shorts-feed{
+  height:calc(100dvh - 137px);
+  overflow-y:auto;
+  scroll-snap-type:y mandatory;
+}.short-item{
+  height:100%;
+  min-height:450px;
+  position:relative;
+  background:#000;
+  scroll-snap-align:start;
+}.short-item video{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}.short-title{
+  position:absolute;
+  bottom:20px;
+  left:15px;
+  font-size:15px;
+  text-shadow:0 2px 5px black;
+  color:#fff;
+}/* PHOTO FEED */.photo-post{
+  margin-bottom:20px;
+  background:#f8ff05;
+}.photo-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px;
+}.photo-header p{
+  color:#999;
+  font-size:12px;
+  margin-top:4px;
+}.photo-post img{
+  display:block;
+  width:100%;
+  max-height:650px;
+  object-fit:contain;
+  background:#151515;
+  cursor:pointer;
+}.photo-caption{
+  padding:13px;
+  font-size:14px;
+}/* PHOTO FULL VIEW */.photo-viewer{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0feeff;
+  z-index:200;
+  align-items:center;
+  justify-content:center;
+}.photo-viewer.show{
+  display:flex;
+}.photo-viewer img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}.close-photo{
+  position:absolute;
+  top:18px;
+  left:15px;
+  border:0;
+  background:#222;
+  color:white;
+  border-radius:50%;
+  width:42px;
+  height:42px;
+  font-size:24px;
+}/* VIDEO GRID */.video-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  padding:12px;
+}.grid-card{
+  min-width:0;
+  cursor:pointer;
+  position:relative;
+}.grid-card img{
+  width:100%;
+  aspect-ratio:9/14;
+  object-fit:cover;
+  background:#171717;
+  border-radius:9px;
+}.grid-card h3{
+  font-size:13px;
+  line-height:1.5;
+  margin-top:7px;
+}.grid-card p{
+  color:#999;
+  font-size:11px;
+  margin-top:5px;
+}/* VIDEO PLAYER */.player-page{
+  display:none;
+}.player-page.active{
+  display:block;
+}.player-back{
+  padding:13px;
+  color:white;
+  background:none;
+  border:0;
+  font-size:17px;
+}#mainPlayer{
+  width:100%;
+  max-height:55vh;
+  background:#22fffb;
+}.player-info{
+  padding:15px;
+}.player-info h2{
+  font-size:18px;
+  line-height:1.5;
+}.player-info p{
+  color:#999;
+  font-size:13px;
+  margin-top:8px;
+}.player-actions{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+  flex-wrap:wrap;
+}.player-actions button{
+  background:#282828;
+  border:0;
+  color:white;
+  border-radius:25px;
+  padding:12px 17px;
+}/* BOTTOM NAVIGATION */.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:72px;
+  background:#101010;
+  border-top:1px solid #292929;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+  z-index:100;
+  padding-bottom:env(safe-area-inset-bottom);
+}.nav-btn{
+  flex:1;
+  height:100%;
+  border:0;
+  background:none;
+  color:#858585;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-size:11px;
+  font-weight:500;
+  transition:.2s;
+}.nav-btn svg{
+  width:25px;
+  height:25px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}.nav-btn.active{
+  color:#ff1744;
+}.nav-btn.active svg{
+  stroke-width:2.4;
+}/* SEARCH RESULTS */.search-result{
+  display:flex;
+  gap:11px;
+  padding:10px;
+  cursor:pointer;
+}.search-result img{
+  width:130px;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:7px;
+}.search-result h3{
+  font-size:14px;
+}.search-result p{
+  color:#999;
+  font-size:12px;
+  margin-top:6px;
+}@media(min-width:700px){
+  main{
+    max-width:850px;
+    margin:auto;
+  }
+  .video-grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+/* AUTH & ADMIN MODALS (Overlay only — base UI unchanged) */
+.status-dot{
+  display:none;
+  position:absolute;
+  top:5px;
+  right:5px;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#ff3c5f;
+  border:1.5px solid #40ff1a;
+}
+.status-dot.show{
+  display:block;
+}
+.admin-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.78);
+  z-index:300;
+  overflow-y:auto;
+  padding:16px;
+}
+.admin-modal.show{
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+}
+.admin-dialog{
+  width:100%;
+  max-width:520px;
+  background:#161b26;
+  color:#f5f7fb;
+  border-radius:14px;
+  border:1px solid #2d3748;
+  padding:18px;
+  margin:12px auto 30px;
+  box-shadow:0 12px 35px rgba(0,0,0,0.55);
+}
+.admin-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:12px;
+  border-bottom:1px solid #2d3748;
+  margin-bottom:14px;
+}
+.admin-head h2{
+  font-size:17px;
+  color:#40ff1a;
+}
+.admin-close{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  border:0;
+  background:#273043;
+  color:#fff;
+  font-size:20px;
+}
+.admin-notice{
+  background:#2d2116;
+  border:1px solid #d97706;
+  color:#fde68a;
+  padding:12px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.55;
+  margin-bottom:14px;
+}
+.admin-info-box{
+  background:#112240;
+  border:1px solid #2557c9;
+  color:#bfdbfe;
+  padding:10px 12px;
+  border-radius:9px;
+  font-size:12px;
+  line-height:1.55;
+  margin-bottom:14px;
+}
+.admin-error{
+  background:#3b151c;
+  border:1px solid #ff3c5f;
+  color:#ffd1da;
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:13px;
+  margin-bottom:12px;
+  display:none;
+}
+.admin-success{
+  background:#12321e;
+  border:1px solid #22c55e;
+  color:#bbf7d0;
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:13px;
+  margin-bottom:12px;
+  display:none;
+}
+.admin-field{
+  margin-bottom:12px;
+}
+.admin-field label{
+  display:block;
+  font-size:12px;
+  color:#cbd5e1;
+  margin-bottom:6px;
+}
+.admin-field input[type="text"],
+.admin-field input[type="email"],
+.admin-field input[type="password"],
+.admin-field input[type="url"],
+.admin-field textarea,
+.admin-field select{
+  width:100%;
+  padding:11px 12px;
+  border-radius:8px;
+  border:1px solid #334155;
+  background:#0f172a;
+  color:#fff;
+  font-size:14px;
+  outline:none;
+  font-family:inherit;
+}
+.admin-field textarea{
+  resize:vertical;
+  min-height:70px;
+}
+.admin-field input[type="file"]{
+  width:100%;
+  padding:9px;
+  border-radius:8px;
+  border:1px dashed #475569;
+  background:#0f172a;
+  color:#cbd5e1;
+  font-size:13px;
+}
+.admin-btn{
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:9px;
+  background:#2557c9;
+  color:#fff;
+  font-size:14px;
+  font-weight:bold;
+}
+.admin-btn:disabled{
+  opacity:0.55;
+  cursor:not-allowed;
+}
+.admin-btn-danger{
+  background:#dc2626;
+}
+.admin-btn-secondary{
+  background:#334155;
+}
+.admin-tabs{
+  display:flex;
+  gap:6px;
+  margin-bottom:14px;
+  flex-wrap:wrap;
+}
+.admin-tab{
+  flex:1;
+  min-width:80px;
+  padding:9px 8px;
+  border:1px solid #334155;
+  border-radius:8px;
+  background:#0f172a;
+  color:#cbd5e1;
+  font-size:12px;
+  font-weight:bold;
+}
+.admin-tab.active{
+  background:#ff3c5f;
+  border-color:#ff3c5f;
+  color:#fff;
+}
+.admin-progress-wrap{
+  display:none;
+  margin:12px 0;
+}
+.admin-progress-bar{
+  width:100%;
+  height:10px;
+  background:#0f172a;
+  border-radius:99px;
+  overflow:hidden;
+  border:1px solid #334155;
+}
+.admin-progress-fill{
+  width:0%;
+  height:100%;
+  background:#40ff1a;
+  transition:width .15s ease;
+}
+.admin-progress-text{
+  font-size:12px;
+  color:#cbd5e1;
+  margin-top:6px;
+}
+.admin-user-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  background:#0f172a;
+  padding:10px 12px;
+  border-radius:8px;
+  margin-bottom:14px;
+  font-size:12px;
+}
+.admin-user-bar button{
+  padding:6px 12px;
+  border:0;
+  border-radius:6px;
+  background:#334155;
+  color:#fff;
+  font-size:12px;
+}
+.user-profile-card{
+  background:#0f172a;
+  border:1px solid #334155;
+  border-radius:10px;
+  padding:14px;
+  margin-bottom:14px;
+}
+.user-profile-card h3{
+  font-size:15px;
+  color:#fff;
+  margin-bottom:6px;
+}
+.user-role-pill{
+  display:inline-block;
+  font-size:11px;
+  padding:4px 9px;
+  border-radius:99px;
+  background:#1e293b;
+  color:#93c5fd;
+  margin-bottom:10px;
+}
+.user-profile-card p{
+  font-size:12px;
+  color:#94a3b8;
+  line-height:1.55;
+}
+.manage-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  max-height:48vh;
+  overflow-y:auto;
+}
+.manage-item{
+  background:#0f172a;
+  border:1px solid #334155;
+  border-radius:10px;
+  padding:10px;
+}
+.manage-item-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+.manage-item-info h4{
+  font-size:13px;
+  color:#fff;
+  margin-bottom:3px;
+}
+.manage-item-info p{
+  font-size:11px;
+  color:#94a3b8;
+}
+.manage-badge{
+  font-size:10px;
+  padding:3px 7px;
+  border-radius:99px;
+  background:#1e293b;
+  color:#40ff1a;
+  text-transform:uppercase;
+}
+.manage-actions{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+}
+.manage-actions button{
+  flex:1;
+  padding:7px;
+  border:0;
+  border-radius:6px;
+  font-size:12px;
+  color:#fff;
+}
+.manage-edit-box{
+  display:none;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid #293548;
+}
+.manage-edit-box.show{
+  display:block;
+}
+</style></head><body><!-- HEADER --><header>  <div class="logo">    <span class="logo-icon">▶</span>    Islam<span>Video</span>  </div>  <div class="header-right">    <button onclick="openUserModal()" aria-label="User Account" title="User Login / Register">      <svg viewBox="0 0 24 24">        <circle cx="12" cy="8" r="4"></circle>        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+      </svg>      <span class="status-dot" id="userActiveDot"></span>    </button>    <button onclick="openAdminPanel()" aria-label="Admin" title="Admin Login & Upload">      <svg viewBox="0 0 24 24">        <path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"></path>        <path d="M12 9v6"></path>        <path d="M9 12h6"></path>
+      </svg>      <span class="status-dot" id="adminActiveDot"></span>    </button>    <button onclick="toggleSearch()" aria-label="Search">      <svg viewBox="0 0 24 24">        <circle cx="10.8" cy="10.8" r="7.2"></circle>        <path d="m16 16 5 5"></path>
+      </svg>    </button>  </div></header><!-- SEARCH --><div class="search-box" id="searchBox">  <input type="search" id="searchInput"  placeholder="ভিডিও খুঁজুন..."  oninput="searchContent()"></div><main><!-- HOME --><section class="page active" id="homePage">  <div class="heading">Home</div>  <div id="homeList"></div></section><!-- SHORTS --><section class="page" id="shortsPage">  <div class="shorts-feed" id="shortsFeed"></div></section><!-- PHOTO --><section class="page" id="photoPage">  <div class="heading">Photos</div>  <div id="photoList"></div></section><!-- VIDEO --><section class="page" id="videoPage">  <div class="heading">Videos</div>  <div class="video-grid" id="videoGrid"></div></section><!-- SEARCH RESULTS --><section class="page" id="searchPage">  <div class="heading">Search Results</div>  <div id="searchResults"></div></section><!-- PLAYER --><section class="player-page" id="playerPage">  <button class="player-back" onclick="goBack()">    ← Back  </button>  <video id="mainPlayer" controls playsinline></video>  <div class="player-info">    <h2 id="playingTitle"></h2>    <p id="playingChannel"></p>
+    <p id="playingDescription" style="display:none;color:#ddd;margin-top:8px;line-height:1.5;"></p>
+    <div class="player-actions">      <button onclick="downloadCurrent()">        ⬇ Download      </button>      <button onclick="shareCurrent()">        ↗ Share      </button>      <button onclick="fullScreen()">        ⛶ Fullscreen      </button>    </div>  </div></section></main><!-- PHOTO VIEWER --><div class="photo-viewer" id="photoViewer">  <button class="close-photo" onclick="closePhoto()">×</button>  <img id="bigPhoto" src="" alt="Full photo"></div><!-- PUBLIC USER AUTH MODAL --><div class="admin-modal" id="userAuthModal">  <div class="admin-dialog">    <div class="admin-head">
+      <h2>User Account</h2>
+      <button class="admin-close" onclick="closeUserModal()" aria-label="Close User Modal">×</button>
+    </div>
+
+    <div class="admin-notice" id="userSupabaseMissingNotice" style="display:none;">
+      <strong>Supabase সংযুক্ত নয়:</strong> অনুগ্রহ করে <code>SUPABASE_URL</code> এবং Publishable Key (<code>SUPABASE_ANON_KEY</code>) কনফিগার করুন।
+    </div>
+
+    <div class="admin-error" id="userAuthError"></div>
+    <div class="admin-success" id="userAuthSuccess"></div>
+
+    <!-- Public User Logged Out View -->
+    <div id="userLoggedOutView">
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" id="userTabLoginBtn" onclick="switchUserAuthTab('login', this)">User Login</button>
+        <button type="button" class="admin-tab" id="userTabRegisterBtn" onclick="switchUserAuthTab('register', this)">Create Account</button>
+      </div>
+
+      <!-- Public Login Form -->
+      <div id="publicLoginPanel">
+        <form onsubmit="handlePublicLogin(event)">
+          <div class="admin-field">
+            <label for="publicLoginEmail">Email</label>
+            <input type="email" id="publicLoginEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="admin-field">
+            <label for="publicLoginPassword">Password</label>
+            <input type="password" id="publicLoginPassword" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="admin-btn" id="publicLoginBtn">Login</button>
+        </form>
+      </div>
+
+      <!-- Public Registration Form -->
+      <div id="publicRegisterPanel" style="display:none;">
+        <div class="admin-info-box">
+          নতুন সাধারণ ব্যবহারকারী অ্যাকাউন্ট তৈরি করুন। লগইন করার পর আপনি সব পাবলিক ভিডিও, Shorts ও ছবি দেখতে পারবেন।
+        </div>
+        <form onsubmit="handlePublicRegister(event)">
+          <div class="admin-field">
+            <label for="publicRegEmail">Email</label>
+            <input type="email" id="publicRegEmail" placeholder="you@example.com" required>
+          </div>
+          <div class="admin-field">
+            <label for="publicRegPassword">Password (কমপক্ষে ৬ অক্ষর)</label>
+            <input type="password" id="publicRegPassword" placeholder="••••••••" minlength="6" required>
+          </div>
+          <div class="admin-field">
+            <label for="publicRegConfirmPassword">Confirm Password</label>
+            <input type="password" id="publicRegConfirmPassword" placeholder="••••••••" minlength="6" required>
+          </div>
+          <button type="submit" class="admin-btn" id="publicRegisterBtn">Create Account</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Public User Logged In View (Read-only viewer; NO upload/edit/delete) -->
+    <div id="userLoggedInView" style="display:none;">
+      <div class="user-profile-card">
+        <h3 id="publicUserEmail">user@example.com</h3>
+        <span class="user-role-pill">সাধারণ ব্যবহারকারী (Public User)</span>
+        <p>আপনি সাধারণ ব্যবহারকারী হিসেবে লগইন আছেন। আপনি সব পাবলিক ভিডিও, Shorts এবং ছবি দেখতে, ডাউনলোড ও শেয়ার করতে পারবেন।</p>
+      </div>
+      <button type="button" class="admin-btn admin-btn-danger" onclick="handlePublicLogout()">Logout</button>
+    </div>
+  </div>
+</div><!-- SEPARATE ADMIN LOGIN & UPLOAD MODAL --><div class="admin-modal" id="adminModal">  <div class="admin-dialog">    <div class="admin-head">
+      <h2>Admin Portal</h2>
+      <button class="admin-close" onclick="closeAdminPanel()" aria-label="Close Admin">×</button>
+    </div>
+
+    <div class="admin-notice" id="supabaseMissingNotice" style="display:none;">
+      <strong>Supabase সংযুক্ত নয়:</strong> অনুগ্রহ করে <code>SUPABASE_URL</code> এবং Publishable Key (<code>SUPABASE_ANON_KEY</code>) সঠিকভাবে সেট করুন।
+    </div>
+
+    <div class="admin-error" id="adminError"></div>
+    <div class="admin-success" id="adminSuccess"></div>
+
+    <!-- Separate Admin Login View (NO Public Registration) -->
+    <div id="adminLoginView">
+      <div class="admin-info-box">
+        শুধুমাত্র আগে থেকে নির্ধারিত <strong>Admin Account</strong> দিয়ে লগইন করা যাবে। সাধারণ ব্যবহারকারীর জন্য Admin রেজিস্ট্রেশন বন্ধ।
+      </div>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="admin-field">
+          <label for="adminEmail">Admin Email</label>
+          <input type="email" id="adminEmail" placeholder="admin@example.com" required>
+        </div>
+        <div class="admin-field">
+          <label for="adminPassword">Admin Password</label>
+          <input type="password" id="adminPassword" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="admin-btn" id="adminLoginBtn">Admin Login</button>
+      </form>
+    </div>
+
+    <!-- Admin Authenticated Dashboard (Visible ONLY to verified Admin) -->
+    <div id="adminDashboardView" style="display:none;">
+      <div class="admin-user-bar">
+        <span>Admin: <strong id="adminUserEmail"></strong></span>
+        <button type="button" onclick="handleAdminLogout()">Admin Logout</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" onclick="switchAdminTab('upload', this)">Upload</button>
+        <button type="button" class="admin-tab" onclick="switchAdminTab('manage', this)">Edit / Delete</button>
+      </div>
+
+      <!-- UPLOAD TAB -->
+      <div id="adminUploadTab">
+        <form onsubmit="handleAdminUpload(event)">
+          <div class="admin-field">
+            <label for="uploadType">Category / Content Type</label>
+            <select id="uploadType" onchange="updateUploadFields()">
+              <option value="video">Video (Home &amp; Videos)</option>
+              <option value="shorts">Shorts Video</option>
+              <option value="photo">Photo Post</option>
+            </select>
+          </div>
+
+          <div class="admin-field">
+            <label for="uploadTitle">Title (নাম)</label>
+            <input type="text" id="uploadTitle" placeholder="শিরোনাম লিখুন..." required>
+          </div>
+
+          <div class="admin-field" id="descriptionGroup">
+            <label for="uploadDescription">Description (বিবরণ — ঐচ্ছিক)</label>
+            <textarea id="uploadDescription" placeholder="ভিডিওর বিবরণ লিখুন..."></textarea>
+          </div>
+
+          <div class="admin-field">
+            <label for="uploadChannel">Channel Name</label>
+            <input type="text" id="uploadChannel" placeholder="Islam Video" value="Islam Video" required>
+          </div>
+
+          <!-- Video / Shorts File -->
+          <div class="admin-field" id="videoFileGroup">
+            <label for="uploadVideoFile" id="videoFileLabel">Video File (MP4/WebM)</label>
+            <input type="file" id="uploadVideoFile" accept="video/*">
+          </div>
+
+          <div class="admin-field" id="videoUrlGroup">
+            <label for="uploadVideoUrl">অথবা Video URL (ফাইল না দিলে)</label>
+            <input type="url" id="uploadVideoUrl" placeholder="https://...">
+          </div>
+
+          <!-- Thumbnail / Photo File -->
+          <div class="admin-field" id="imageFileGroup">
+            <label for="uploadImageFile" id="imageFileLabel">Thumbnail Image</label>
+            <input type="file" id="uploadImageFile" accept="image/*">
+          </div>
+
+          <div class="admin-field" id="imageUrlGroup">
+            <label for="uploadImageUrl" id="imageUrlLabel">অথবা Thumbnail URL (ফাইল না দিলে)</label>
+            <input type="url" id="uploadImageUrl" placeholder="https://...">
+          </div>
+
+          <div class="admin-progress-wrap" id="uploadProgressWrap">
+            <div class="admin-progress-bar">
+              <div class="admin-progress-fill" id="uploadProgressFill"></div>
+            </div>
+            <div class="admin-progress-text" id="uploadProgressText">0%</div>
+          </div>
+
+          <button type="submit" class="admin-btn" id="uploadSubmitBtn">Upload &amp; Publish</button>
+        </form>
+      </div>
+
+      <!-- MANAGE TAB (EDIT / DELETE) -->
+      <div id="adminManageTab" style="display:none;">
+        <div class="admin-field">
+          <label for="manageFilter">Filter Category</label>
+          <select id="manageFilter" onchange="renderAdminManageList()">
+            <option value="all">All Content</option>
+            <option value="video">Videos</option>
+            <option value="shorts">Shorts</option>
+            <option value="photo">Photos</option>
+          </select>
+        </div>
+        <div class="manage-list" id="adminManageList"></div>
+      </div>
+    </div>
+  </div>
+</div><!-- BOTTOM NAVIGATION --><nav class="bottom-nav">  <!-- HOME ICON -->  <button class="nav-btn active"  onclick="showPage('homePage',this)">    <svg viewBox="0 0 24 24">      <path d="m3 10 9-7 9 7"></path>      <path d="M5 9v12h14V9"></path>      <path d="M9 21v-7h6v7"></path>    </svg>    <span>Home</span>  </button>  <!-- SHORTS ICON -->  <button class="nav-btn"  onclick="showPage('shortsPage',this)">    <svg viewBox="0 0 24 24">      <rect x="3" y="3" width="18" height="18" rx="5"></rect>      <path d="m10 8 6 4-6 4z"></path>      <path d="M8 3 5 8"></path>      <path d="m16 21 3-5"></path>
+    </svg>    <span>Shorts</span>  </button>  <!-- PHOTO ICON -->  <button class="nav-btn"  onclick="showPage('photoPage',this)">    <svg viewBox="0 0 24 24">      <rect x="3" y="3" width="18" height="18" rx="4"></rect>      <circle cx="8.5" cy="8.5" r="1.5"></circle>      <path d="m21 15-5-5L5 21"></path>      <path d="M13 21h8"></path>
+    </svg>    <span>Photo</span>  </button>  <!-- VIDEO ICON -->  <button class="nav-btn"  onclick="showPage('videoPage',this)">    <svg viewBox="0 0 24 24">      <rect x="2.5" y="4" width="19" height="16" rx="4"></rect>      <path d="m10 8 6 4-6 4z"></path>      <path d="M5 2h14"></path>
+    </svg>    <span>Video</span>  </button></nav><script>/* =================================   DATA   শুরুতে সবকিছু খালি থাকবে================================= */let videos = [];let photos = [];let shorts = [];let currentVideo = null;let previousPage = "homePage";/* =================================   SUPABASE CONFIGURATION   শুধুমাত্র Project URL ও Publishable Key ব্যবহার করা হয়েছে।   কখনো Service Role Secret Key এখানে রাখবেন না।================================= */const DEFAULT_SUPABASE_URL = "https://ymlmahylzvldpzytjfgy.supabase.co";const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_ddwapX7J-KzwIGq0LJOxLA_ClonTQPU";const SUPABASE_CONFIG = {  url: ((window.ISLAM_VIDEO_CONFIG && window.ISLAM_VIDEO_CONFIG.supabaseUrl) || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, ""),  anonKey: ((window.ISLAM_VIDEO_CONFIG && window.ISLAM_VIDEO_CONFIG.supabaseAnonKey) || DEFAULT_SUPABASE_ANON_KEY).trim(),  bucket: "media",  table: "media"};let publicSupabase = null;let adminSupabase = null;let publicSession = null;let adminSession = null;let isAdminVerified = false;function isSupabaseConfigured(){  return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey);}function initSupabaseClients(){  if(!isSupabaseConfigured() || !window.supabase || typeof window.supabase.createClient !== "function"){    return false;  }  if(!publicSupabase){    publicSupabase = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey, {      auth: {        storageKey: "islam_video_public_auth",
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: false
+      }
+    });
+  }
+  if(!adminSupabase){
+    adminSupabase = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey, {
+      auth: {
+        storageKey: "islam_video_admin_auth",
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: false
+      }
+    });
+  }
+  return true;
+}
+
+/* =================================
+   PAGE CHANGE
+================================= */
+function showPage(pageId,button){
+ document.querySelectorAll(".page").forEach(page=>{
+   page.classList.remove("active");
+ });
+ document.getElementById("playerPage").classList.remove("active");
+ document.getElementById(pageId).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(btn=>{
+   btn.classList.remove("active");
+ });
+ if(button){
+   button.classList.add("active");
+ }
+ document.getElementById("searchBox").style.display="none";
+ if(pageId==="shortsPage"){
+   playVisibleShort();
+ }else{
+   pauseShorts();
+ }
+ window.scrollTo(0,0);
+}
+
+/* =================================
+   EMPTY STATE
+================================= */
+function emptyState(type){
+ const icons={
+  home:`
+  <svg viewBox="0 0 24 24">
+   <rect x="3" y="4" width="18" height="13" rx="2"/>
+   <path d="m10 8 5 3-5 3z"/>
+   <path d="M8 21h8"/>
+  </svg>`,
+  shorts:`
+  <svg viewBox="0 0 24 24">
+   <rect x="3" y="3" width="18" height="18" rx="5"/>
+   <path d="m10 8 6 4-6 4z"/>
+  </svg>`,
+  photo:`
+  <svg viewBox="0 0 24 24">
+   <rect x="3" y="3" width="18" height="18" rx="4"/>
+   <circle cx="8" cy="8" r="2"/>
+   <path d="m21 15-5-5L5 21"/>
+  </svg>`,
+  video:`
+  <svg viewBox="0 0 24 24">
+   <rect x="3" y="5" width="18" height="14" rx="3"/>
+   <path d="m10 9 5 3-5 3z"/>
+  </svg>`
+ };
+ const messages={
+  home:["কোনো ভিডিও নেই","এখানে ভিডিও যোগ হলে দেখা যাবে।"],
+  shorts:["কোনো Shorts নেই","এখানে শর্ট ভিডিও দেখা যাবে।"],
+  photo:["কোনো ছবি নেই","এখানে ছবি যোগ হলে দেখা যাবে।"],
+  video:["কোনো ভিডিও নেই","এখানে সব ভিডিও দেখা যাবে।"]
+ };
+ return `
+ <div class="empty-state">
+  <div class="empty-icon">${icons[type]}</div>
+  <h3>${messages[type][0]}</h3>
+  <p>${messages[type][1]}</p>
+ </div>`;
+}
+
+/* =================================
+   HOME VIDEO
+================================= */
+function renderHome(){
+ const box=document.getElementById("homeList");
+ if(videos.length===0){
+  box.innerHTML=emptyState("home");
+  return;
+ }
+ box.innerHTML=videos.map((v,i)=>`
+ <div class="video-card">
+  <div class="thumbnail" onclick="playVideo(${i})">
+   <img src="${safe(v.image)}" alt="Thumbnail">
+  </div>
+  <div class="video-menu">
+   <button class="dot-button"
+   onclick="toggleMenu(event,${i})">⋮</button>
+   <div class="menu-popup" id="menu${i}">
+    <button onclick="downloadVideo(${i})">
+     ⬇ Download
+    </button>
+    <button onclick="shareVideo(${i})">
+     ↗ Share
+    </button>
+   </div>
+  </div>
+  <div class="video-details">
+   <div class="channel-avatar">▶</div>
+   <div class="video-text" onclick="playVideo(${i})">
+    <h3>${safe(v.title)}</h3>
+    <p>${safe(v.channel||"Islam Video")}</p>
+   </div>
+  </div>
+ </div>
+ `).join("");
+}
+
+/* =================================
+   THREE DOT MENU
+================================= */
+function toggleMenu(event,index){
+ event.stopPropagation();
+ const current=document.getElementById("menu"+index);
+ document.querySelectorAll(".menu-popup").forEach(menu=>{
+  if(menu!==current)menu.classList.remove("show");
+ });
+ current.classList.toggle("show");
+}
+document.addEventListener("click",function(){
+ document.querySelectorAll(".menu-popup").forEach(menu=>{
+  menu.classList.remove("show");
+ });
+});
+
+/* =================================
+   DOWNLOAD
+================================= */
+async function downloadItem(item){
+ if(!item || !item.url){
+  alert("ডাউনলোড লিংক পাওয়া যায়নি");
+  return;
+ }
+ if(window.AndroidBridge && typeof window.AndroidBridge.downloadFile==="function"){
+  window.AndroidBridge.downloadFile(item.url,(item.title||"Islam-Video")+".mp4");
+  return;
+ }
+ try{
+  const response=await fetch(item.url);
+  if(!response.ok)throw new Error("Download failed");
+  const blob=await response.blob();
+  const objectURL=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=objectURL;
+  link.download=(item.title||"Islam-Video")+".mp4";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(objectURL),10000);
+ }catch(error){
+  const link=document.createElement("a");
+  link.href=item.url;
+  link.target="_blank";
+  link.rel="noopener";
+  link.download=(item.title||"Islam-Video")+".mp4";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+ }
+}
+function downloadVideo(index){
+ downloadItem(videos[index]);
+}
+function downloadCurrent(){
+ downloadItem(currentVideo);
+}
+
+/* =================================
+   SHARE
+================================= */
+async function shareItem(item){
+ if(!item)return;
+ if(window.AndroidBridge && typeof window.AndroidBridge.shareItem==="function"){
+  window.AndroidBridge.shareItem(item.title||"Islam Video",item.channel||"Islam Video",item.url||"");
+  return;
+ }
+ try{
+  if(navigator.share){
+   await navigator.share({
+    title:item.title||"Islam Video",
+    text:item.channel||"Islam Video",
+    url:item.url
+   });
+  }else{
+   await navigator.clipboard.writeText(item.url);
+   alert("লিংক কপি হয়েছে!");
+  }
+ }catch(error){
+  console.log("Share cancelled");
+ }
+}
+function shareVideo(index){
+ shareItem(videos[index]);
+}
+function shareCurrent(){
+ shareItem(currentVideo);
+}
+
+/* =================================
+   VIDEO PLAYER
+================================= */
+function playVideo(index){
+ const item=videos[index];
+ if(!item)return;
+ currentVideo=item;
+ const activePage=document.querySelector(".page.active");
+ previousPage=(activePage && activePage.id)?activePage.id:"homePage";
+ openPlayer(item);
+}
+function openPlayer(item){
+ pauseShorts();
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+ document.getElementById("playerPage").classList.add("active");
+ const player=document.getElementById("mainPlayer");
+ player.src=item.url;
+ player.load();
+ document.getElementById("playingTitle").textContent=item.title;
+ document.getElementById("playingChannel").textContent= item.channel||"Islam Video";
+ const descEl=document.getElementById("playingDescription");
+ if(item.description && String(item.description).trim()){
+  descEl.textContent=item.description;
+  descEl.style.display="block";
+ }else{
+  descEl.textContent="";
+  descEl.style.display="none";
+ }
+ player.play().catch(()=>{});
+ window.scrollTo(0,0);
+}
+function goBack(){
+ document.getElementById("mainPlayer").pause();
+ document.getElementById("playerPage").classList.remove("active");
+ const button=document.querySelector(
+  '.nav-btn[onclick*="'+previousPage+'"]'
+ );
+ showPage(previousPage,button);
+}
+function fullScreen(){
+ const player=document.getElementById("mainPlayer");
+ if(player.requestFullscreen){
+  player.requestFullscreen();
+ }else if(player.webkitEnterFullscreen){
+  player.webkitEnterFullscreen();
+ }
+}
+
+/* =================================
+   VIDEO GRID
+================================= */
+function renderVideoGrid(){
+ const box=document.getElementById("videoGrid");
+ if(videos.length===0){
+  box.innerHTML=emptyState("video");
+  return;
+ }
+ box.innerHTML=videos.map((v,i)=>`
+ <div class="grid-card" onclick="playVideo(${i})">
+  <img src="${safe(v.image)}" alt="Video thumbnail">
+  <h3>${safe(v.title)}</h3>
+  <p>${safe(v.channel||"Islam Video")}</p>
+ </div>
+ `).join("");
+}
+
+/* =================================
+   PHOTO FEED
+================================= */
+function renderPhotos(){
+ const box=document.getElementById("photoList");
+ if(photos.length===0){
+  box.innerHTML=emptyState("photo");
+  return;
+ }
+ box.innerHTML=photos.map((p,i)=>`
+ <div class="photo-post">
+  <div class="photo-header">
+   <div class="channel-avatar">▶</div>
+   <div>
+    <b>${safe(p.channel||"Islam Video")}</b>
+    <p>Photo Post</p>
+   </div>
+  </div>
+  <div class="photo-caption">${safe(p.title||"")}</div>
+  <img src="${safe(p.image)}"
+   alt="Photo"
+   onclick="openPhoto(${i})">
+ </div>
+ `).join("");
+}
+
+/* =================================
+   PHOTO FULL VIEW
+================================= */
+function openPhoto(index){
+ document.getElementById("bigPhoto").src=photos[index].image;
+ document.getElementById("photoViewer").classList.add("show");
+}
+function closePhoto(){
+ document.getElementById("photoViewer").classList.remove("show");
+}
+
+/* =================================
+   SHORTS
+================================= */
+function renderShorts(){
+ const box=document.getElementById("shortsFeed");
+ if(shorts.length===0){
+  box.innerHTML=emptyState("shorts");
+  return;
+ }
+ box.innerHTML=shorts.map(s=>`
+ <div class="short-item">
+  <video src="${safe(s.url)}"
+   loop playsinline
+   onclick="toggleShort(this)">
+  </video>
+  <div class="short-title">
+   ${safe(s.title)}
+  </div>
+ </div>
+ `).join("");
+}
+function pauseShorts(){
+ document.querySelectorAll(".short-item video").forEach(v=>{
+  v.pause();
+ });
+}
+function playVisibleShort(){
+ if(!document.getElementById("shortsPage").classList.contains("active"))return;
+ const items=document.querySelectorAll(".short-item");
+ let best=null;
+ let max=0;
+ items.forEach(item=>{
+  const rect=item.getBoundingClientRect();
+  const visible=Math.max(0,
+   Math.min(rect.bottom,window.innerHeight)-Math.max(rect.top,0)
+  );
+  if(visible>max){
+   max=visible;
+   best=item.querySelector("video");
+  }
+ });
+ items.forEach(item=>{
+  const v=item.querySelector("video");
+  if(v!==best)v.pause();
+ });
+ if(best)best.play().catch(()=>{});
+}
+function toggleShort(video){
+ if(video.paused)video.play();
+ else video.pause();
+}
+document.getElementById("shortsFeed").addEventListener(
+ "scroll",playVisibleShort
+);
+
+/* =================================
+   SEARCH
+================================= */
+function toggleSearch(){
+ const box=document.getElementById("searchBox");
+ if(box.style.display==="block"){
+  box.style.display="none";
+ }else{
+  box.style.display="block";
+  showPage("searchPage");
+  document.getElementById("searchInput").focus();
+ }
+}
+function searchContent(){
+ const query=document.getElementById("searchInput")
+ .value.toLowerCase().trim();
+ const results=document.getElementById("searchResults");
+ const found=videos.map((v,i)=>({v,i})).filter(x=>
+  x.v.title.toLowerCase().includes(query)||
+  (x.v.channel||"").toLowerCase().includes(query)
+ );
+ if(found.length===0){
+  results.innerHTML=emptyState("home");
+  return;
+ }
+ results.innerHTML=found.map(x=>`
+ <div class="search-result" onclick="playVideo(${x.i})">
+  <img src="${safe(x.v.image)}">
+  <div>
+   <h3>${safe(x.v.title)}</h3>
+   <p>${safe(x.v.channel||"Islam Video")}</p>
+  </div>
+ </div>
+ `).join("");
+}
+
+/* =================================
+   SAFE TEXT
+================================= */
+function safe(value){
+ const div=document.createElement("div");
+ div.textContent=String(value||"");
+ return div.innerHTML;
+}
+
+/* =================================
+   SUPABASE DATABASE & STORAGE HELPERS
+================================= */
+function buildRestHeaders(jwtToken, extra){
+ const headers={
+  "apikey": SUPABASE_CONFIG.anonKey
+ };
+ if(jwtToken){
+  headers["Authorization"] = "Bearer " + jwtToken;
+ }
+ if(extra){
+  Object.keys(extra).forEach(k=>{headers[k]=extra[k];});
+ }
+ return headers;
+}
+
+function updateHeaderStatusDots(){
+ const userDot=document.getElementById("userActiveDot");
+ const adminDot=document.getElementById("adminActiveDot");
+ if(userDot) userDot.classList.toggle("show",Boolean(publicSession && publicSession.access_token));
+ if(adminDot) adminDot.classList.toggle("show",Boolean(adminSession && isAdminVerified));
+}
+
+function mapMediaRows(rows){
+ const nextVideos=[];
+ const nextShorts=[];
+ const nextPhotos=[];
+ (rows||[]).forEach(row=>{
+  const itemType=String(row.type||"video").toLowerCase();
+  if(itemType==="shorts"){
+   nextShorts.push({
+    id:row.id,
+    title:row.title||"",
+    channel:row.channel||"Islam Video",
+    url:row.file_url||"",
+    description:row.description||"",
+    created_at:row.created_at
+   });
+  }else if(itemType==="photo"){
+   nextPhotos.push({
+    id:row.id,
+    title:row.title||"",
+    channel:row.channel||"Islam Video",
+    image:row.image_url||row.file_url||"",
+    created_at:row.created_at
+   });
+  }else{
+   nextVideos.push({
+    id:row.id,
+    title:row.title||"",
+    channel:row.channel||"Islam Video",
+    image:row.image_url||"",
+    url:row.file_url||"",
+    description:row.description||"",
+    created_at:row.created_at
+   });
+  }
+ });
+ videos=nextVideos;
+ shorts=nextShorts;
+ photos=nextPhotos;
+}
+
+async function loadContentFromSupabase(){
+ if(!isSupabaseConfigured()) return;
+ try{
+  initSupabaseClients();
+  let rows=null;
+  if(publicSupabase){
+   const {data,error}=await publicSupabase
+    .from(SUPABASE_CONFIG.table)
+    .select("*")
+    .order("created_at",{ascending:false});
+   if(!error && Array.isArray(data)){
+    rows=data;
+   }
+  }
+  if(!rows){
+   const token=(publicSession && publicSession.access_token)||null;
+   const res=await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}?select=*&order=created_at.desc`,{
+    headers:buildRestHeaders(token)
+   });
+   if(res.ok){
+    rows=await res.json();
+   }
+  }
+  if(Array.isArray(rows)){
+   mapMediaRows(rows);
+   renderAll();
+   if(document.getElementById("shortsPage").classList.contains("active")){
+    playVisibleShort();
+   }
+   if(isAdminVerified && document.getElementById("adminManageTab").style.display==="block"){
+    renderAdminManageList();
+   }
+  }
+ }catch(err){
+  console.error("Supabase load failed:",err);
+ }
+}
+
+/* =================================
+   PUBLIC USER AUTHENTICATION
+   (Registration, Login, Logout — NEVER grants Admin / Upload access)
+================================= */
+function showUserAuthMessage(type,msg){
+ const errEl=document.getElementById("userAuthError");
+ const okEl=document.getElementById("userAuthSuccess");
+ errEl.style.display="none";
+ okEl.style.display="none";
+ if(!msg)return;
+ if(type==="error"){
+  errEl.textContent=msg;
+  errEl.style.display="block";
+ }else{
+  okEl.textContent=msg;
+  okEl.style.display="block";
+ }
+}
+
+function openUserModal(){
+ document.getElementById("adminModal").classList.remove("show");
+ document.getElementById("userAuthModal").classList.add("show");
+ syncUserAuthUI();
+}
+
+function closeUserModal(){
+ document.getElementById("userAuthModal").classList.remove("show");
+ showUserAuthMessage("error","");
+}
+
+function switchUserAuthTab(tab,btn){
+ document.getElementById("userTabLoginBtn").classList.remove("active");
+ document.getElementById("userTabRegisterBtn").classList.remove("active");
+ if(btn) btn.classList.add("active");
+ document.getElementById("publicLoginPanel").style.display=tab==="login"?"block":"none";
+ document.getElementById("publicRegisterPanel").style.display=tab==="register"?"block":"none";
+ showUserAuthMessage("error","");
+}
+
+function syncUserAuthUI(){
+ const ready=isSupabaseConfigured() && initSupabaseClients();
+ document.getElementById("userSupabaseMissingNotice").style.display=ready?"none":"block";
+ document.getElementById("publicLoginBtn").disabled=!ready;
+ document.getElementById("publicRegisterBtn").disabled=!ready;
+ if(ready && publicSession && publicSession.access_token){
+  document.getElementById("userLoggedOutView").style.display="none";
+  document.getElementById("userLoggedInView").style.display="block";
+  document.getElementById("publicUserEmail").textContent=(publicSession.user && publicSession.user.email)||"User";
+ }else{
+  document.getElementById("userLoggedOutView").style.display="block";
+  document.getElementById("userLoggedInView").style.display="none";
+ }
+ updateHeaderStatusDots();
+}
+
+async function restorePublicSession(){
+ if(!initSupabaseClients()) return;
+ try{
+  const {data,error}=await publicSupabase.auth.getSession();
+  if(!error && data && data.session){
+   publicSession=data.session;
+  }else{
+   publicSession=null;
+  }
+ }catch(_){
+  publicSession=null;
+ }
+ updateHeaderStatusDots();
+}
+
+async function handlePublicRegister(e){
+ e.preventDefault();
+ if(!initSupabaseClients()){
+  showUserAuthMessage("error","Supabase Client লোড হয়নি বা কনফিগার করা নেই।");
+  return;
+ }
+ const email=document.getElementById("publicRegEmail").value.trim();
+ const password=document.getElementById("publicRegPassword").value;
+ const confirmPassword=document.getElementById("publicRegConfirmPassword").value;
+ if(password!==confirmPassword){
+  showUserAuthMessage("error","দুটি পাসওয়ার্ড মেলেনি।");
+  return;
+ }
+ const btn=document.getElementById("publicRegisterBtn");
+ btn.disabled=true;
+ showUserAuthMessage("error","");
+ try{
+  const {data,error}=await publicSupabase.auth.signUp({email,password});
+  if(error) throw error;
+  document.getElementById("publicRegPassword").value="";
+  document.getElementById("publicRegConfirmPassword").value="";
+  if(data && data.session){
+   publicSession=data.session;
+   showUserAuthMessage("success","অ্যাকাউন্ট তৈরি ও লগইন সফল হয়েছে!");
+   syncUserAuthUI();
+  }else{
+   showUserAuthMessage("success","অ্যাকাউন্ট তৈরি হয়েছে! অনুগ্রহ করে আপনার ইমেইল ভেরিফাই করে Login করুন।");
+   switchUserAuthTab("login",document.getElementById("userTabLoginBtn"));
+   document.getElementById("publicLoginEmail").value=email;
+  }
+ }catch(err){
+  showUserAuthMessage("error",err.message||"রেজিস্ট্রেশন ব্যর্থ হয়েছে");
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+async function handlePublicLogin(e){
+ e.preventDefault();
+ if(!initSupabaseClients()){
+  showUserAuthMessage("error","Supabase Client লোড হয়নি বা কনফিগার করা নেই।");
+  return;
+ }
+ const email=document.getElementById("publicLoginEmail").value.trim();
+ const password=document.getElementById("publicLoginPassword").value;
+ const btn=document.getElementById("publicLoginBtn");
+ btn.disabled=true;
+ showUserAuthMessage("error","");
+ try{
+  const {data,error}=await publicSupabase.auth.signInWithPassword({email,password});
+  if(error) throw error;
+  publicSession=data.session;
+  document.getElementById("publicLoginPassword").value="";
+  showUserAuthMessage("success","সাধারণ ব্যবহারকারী হিসেবে লগইন সফল হয়েছে!");
+  syncUserAuthUI();
+ }catch(err){
+  showUserAuthMessage("error",err.message||"লগইন করা যায়নি");
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+async function handlePublicLogout(){
+ if(publicSupabase){
+  await publicSupabase.auth.signOut().catch(()=>{});
+ }
+ publicSession=null;
+ showUserAuthMessage("success","লগআউট সম্পন্ন হয়েছে।");
+ syncUserAuthUI();
+}
+
+/* =================================
+   SEPARATE ADMIN AUTHENTICATION & PANEL
+   (NO Registration — ONLY pre-approved admin_users via RLS)
+================================= */
+function showAdminMessage(type,msg){
+ const errEl=document.getElementById("adminError");
+ const okEl=document.getElementById("adminSuccess");
+ errEl.style.display="none";
+ okEl.style.display="none";
+ if(!msg)return;
+ if(type==="error"){
+  errEl.textContent=msg;
+  errEl.style.display="block";
+ }else{
+  okEl.textContent=msg;
+  okEl.style.display="block";
+ }
+}
+
+function openAdminPanel(){
+ document.getElementById("userAuthModal").classList.remove("show");
+ document.getElementById("adminModal").classList.add("show");
+ syncAdminUI();
+}
+
+function closeAdminPanel(){
+ document.getElementById("adminModal").classList.remove("show");
+ showAdminMessage("error","");
+}
+
+function syncAdminUI(){
+ const ready=isSupabaseConfigured() && initSupabaseClients();
+ document.getElementById("supabaseMissingNotice").style.display=ready?"none":"block";
+ const loginBtn=document.getElementById("adminLoginBtn");
+ loginBtn.disabled=!ready;
+ if(ready && adminSession && isAdminVerified){
+  document.getElementById("adminLoginView").style.display="none";
+  document.getElementById("adminDashboardView").style.display="block";
+  document.getElementById("adminUserEmail").textContent=(adminSession.user && adminSession.user.email)||"Admin";
+  updateUploadFields();
+  renderAdminManageList();
+ }else{
+  document.getElementById("adminLoginView").style.display="block";
+  document.getElementById("adminDashboardView").style.display="none";
+  document.getElementById("adminManageList").innerHTML="";
+ }
+ updateHeaderStatusDots();
+}
+
+async function verifyAdminRole(session){
+ if(!adminSupabase || !session || !session.user) return false;
+ const {data,error}=await adminSupabase
+  .from("admin_users")
+  .select("user_id")
+  .eq("user_id",session.user.id)
+  .limit(1);
+ if(error) return false;
+ return Array.isArray(data) && data.length>0;
+}
+
+async function restoreAdminSession(){
+ if(!initSupabaseClients()) return;
+ try{
+  const {data,error}=await adminSupabase.auth.getSession();
+  if(!error && data && data.session){
+   const ok=await verifyAdminRole(data.session);
+   if(ok){
+    adminSession=data.session;
+    isAdminVerified=true;
+   }else{
+    await adminSupabase.auth.signOut().catch(()=>{});
+    adminSession=null;
+    isAdminVerified=false;
+   }
+  }
+ }catch(_){
+  adminSession=null;
+  isAdminVerified=false;
+ }
+ updateHeaderStatusDots();
+}
+
+async function handleAdminLogin(e){
+ e.preventDefault();
+ if(!initSupabaseClients()){
+  showAdminMessage("error","Supabase Client লোড হয়নি বা কনফিগার করা নেই।");
+  return;
+ }
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ const btn=document.getElementById("adminLoginBtn");
+ btn.disabled=true;
+ showAdminMessage("error","");
+ try{
+  const {data,error}=await adminSupabase.auth.signInWithPassword({email,password});
+  if(error) throw error;
+  const session=data.session;
+  const verified=await verifyAdminRole(session);
+  if(!verified){
+   await adminSupabase.auth.signOut().catch(()=>{});
+   throw new Error("এই অ্যাকাউন্টটির Admin অনুমতি নেই। সাধারণ ব্যবহারকারীরা Admin প্যানেলে লগইন করতে পারবেন না।");
+  }
+  adminSession=session;
+  isAdminVerified=true;
+  document.getElementById("adminPassword").value="";
+  showAdminMessage("success","Admin হিসেবে লগইন সফল হয়েছে!");
+  syncAdminUI();
+ }catch(err){
+  adminSession=null;
+  isAdminVerified=false;
+  syncAdminUI();
+  showAdminMessage("error",err.message||"Admin লগইন করা যায়নি");
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+async function handleAdminLogout(){
+ if(adminSupabase){
+  await adminSupabase.auth.signOut().catch(()=>{});
+ }
+ adminSession=null;
+ isAdminVerified=false;
+ document.getElementById("uploadTitle").value="";
+ document.getElementById("uploadDescription").value="";
+ document.getElementById("uploadVideoFile").value="";
+ document.getElementById("uploadVideoUrl").value="";
+ document.getElementById("uploadImageFile").value="";
+ document.getElementById("uploadImageUrl").value="";
+ document.getElementById("uploadProgressWrap").style.display="none";
+ showAdminMessage("success","Admin লগআউট সম্পন্ন হয়েছে। Upload অপশন বন্ধ করা হয়েছে।");
+ syncAdminUI();
+}
+
+function switchAdminTab(tab,btn){
+ if(!isAdminVerified) return;
+ document.querySelectorAll("#adminDashboardView .admin-tab").forEach(t=>t.classList.remove("active"));
+ if(btn) btn.classList.add("active");
+ document.getElementById("adminUploadTab").style.display=tab==="upload"?"block":"none";
+ document.getElementById("adminManageTab").style.display=tab==="manage"?"block":"none";
+ showAdminMessage("error","");
+ if(tab==="manage") renderAdminManageList();
+}
+
+function updateUploadFields(){
+ const type=document.getElementById("uploadType").value;
+ const descriptionGroup=document.getElementById("descriptionGroup");
+ const videoFileGroup=document.getElementById("videoFileGroup");
+ const videoUrlGroup=document.getElementById("videoUrlGroup");
+ const imageFileGroup=document.getElementById("imageFileGroup");
+ const imageUrlGroup=document.getElementById("imageUrlGroup");
+ if(type==="video"){
+  descriptionGroup.style.display="block";
+  videoFileGroup.style.display="block";
+  videoUrlGroup.style.display="block";
+  imageFileGroup.style.display="block";
+  imageUrlGroup.style.display="block";
+  document.getElementById("videoFileLabel").textContent="Video File (MP4/WebM)";
+  document.getElementById("imageFileLabel").textContent="Thumbnail Image";
+  document.getElementById("imageUrlLabel").textContent="অথবা Thumbnail URL (ফাইল না দিলে)";
+ }else if(type==="shorts"){
+  descriptionGroup.style.display="block";
+  videoFileGroup.style.display="block";
+  videoUrlGroup.style.display="block";
+  imageFileGroup.style.display="none";
+  imageUrlGroup.style.display="none";
+  document.getElementById("videoFileLabel").textContent="Shorts Video File (MP4/WebM)";
+ }else{
+  descriptionGroup.style.display="none";
+  videoFileGroup.style.display="none";
+  videoUrlGroup.style.display="none";
+  imageFileGroup.style.display="block";
+  imageUrlGroup.style.display="block";
+  document.getElementById("imageFileLabel").textContent="Photo File (JPG/PNG/WebP)";
+  document.getElementById("imageUrlLabel").textContent="অথবা Photo URL (ফাইল না দিলে)";
+ }
+}
+
+function setUploadProgress(percent,label){
+ const wrap=document.getElementById("uploadProgressWrap");
+ const fill=document.getElementById("uploadProgressFill");
+ const text=document.getElementById("uploadProgressText");
+ wrap.style.display="block";
+ fill.style.width=Math.max(0,Math.min(100,percent))+"%";
+ text.textContent=label+" ("+Math.round(percent)+"%)";
+}
+
+function guessMimeType(file,ext){
+ if(file && file.type) return file.type;
+ const map={
+  mp4:"video/mp4",
+  webm:"video/webm",
+  mov:"video/quicktime",
+  mkv:"video/x-matroska",
+  jpg:"image/jpeg",
+  jpeg:"image/jpeg",
+  png:"image/png",
+  webp:"image/webp",
+  gif:"image/gif"
+ };
+ return map[String(ext||"").toLowerCase()]||"application/octet-stream";
+}
+
+function uploadFileToStorageWithProgress(file,folder,accessToken,onProgress){
+ return new Promise((resolve,reject)=>{
+  const ext=(file.name.split(".").pop()||"bin").replace(/[^a-zA-Z0-9]/g,"");
+  const storagePath=`${folder}/${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;
+  const encodedPath=storagePath.split("/").map(encodeURIComponent).join("/");
+  const endpoint=`${SUPABASE_CONFIG.url}/storage/v1/object/${SUPABASE_CONFIG.bucket}/${encodedPath}`;
+  const xhr=new XMLHttpRequest();
+  xhr.open("POST",endpoint,true);
+  xhr.setRequestHeader("apikey",SUPABASE_CONFIG.anonKey);
+  xhr.setRequestHeader("Authorization","Bearer "+accessToken);
+  xhr.setRequestHeader("Content-Type",guessMimeType(file,ext));
+  xhr.setRequestHeader("x-upsert","false");
+  xhr.upload.onprogress=function(evt){
+   if(evt.lengthComputable && typeof onProgress==="function"){
+    onProgress((evt.loaded/evt.total)*100);
+   }
+  };
+  xhr.onload=function(){
+   if(xhr.status>=200 && xhr.status<300){
+    const publicUrl=`${SUPABASE_CONFIG.url}/storage/v1/object/public/${SUPABASE_CONFIG.bucket}/${encodedPath}`;
+    resolve({publicUrl,storagePath});
+   }else{
+    let msg="Storage আপলোড ব্যর্থ হয়েছে (Bucket/RLS অনুমতি পরীক্ষা করুন)";
+    try{
+     const errJson=JSON.parse(xhr.responseText);
+     msg=errJson.message||errJson.error||msg;
+    }catch(_){}
+    reject(new Error(msg));
+   }
+  };
+  xhr.onerror=function(){
+   reject(new Error("নেটওয়ার্ক বা CORS সমস্যার কারণে আপলোড ব্যর্থ হয়েছে (Failed to fetch)"));
+  };
+  xhr.send(file);
+ });
+}
+
+async function handleAdminUpload(e){
+ e.preventDefault();
+ if(!initSupabaseClients()||!adminSession||!isAdminVerified){
+  showAdminMessage("error","শুধুমাত্র যাচাইকৃত Admin লগইন করে আপলোড করতে পারবেন।");
+  return;
+ }
+ const {data:sessData}=await adminSupabase.auth.getSession();
+ const activeSession=(sessData && sessData.session)||adminSession;
+ const roleStillValid=await verifyAdminRole(activeSession);
+ if(!roleStillValid){
+  await handleAdminLogout();
+  showAdminMessage("error","Admin যাচাইকরণ ব্যর্থ হয়েছে।");
+  return;
+ }
+ adminSession=activeSession;
+
+ const type=document.getElementById("uploadType").value;
+ const title=document.getElementById("uploadTitle").value.trim();
+ const description=document.getElementById("uploadDescription").value.trim();
+ const channel=document.getElementById("uploadChannel").value.trim()||"Islam Video";
+ const videoFile=document.getElementById("uploadVideoFile").files[0];
+ const videoUrlInput=document.getElementById("uploadVideoUrl").value.trim();
+ const imageFile=document.getElementById("uploadImageFile").files[0];
+ const imageUrlInput=document.getElementById("uploadImageUrl").value.trim();
+ const submitBtn=document.getElementById("uploadSubmitBtn");
+
+ showAdminMessage("error","");
+ submitBtn.disabled=true;
+
+ try{
+  let finalImageUrl=null;
+  let finalFileUrl=null;
+  let primaryStoragePath=null;
+  let thumbPublicUrl=null;
+
+  if(type==="video"){
+   if(!videoFile && !videoUrlInput) throw new Error("ভিডিও ফাইল অথবা ভিডিও URL দিন।");
+   if(!imageFile && !imageUrlInput) throw new Error("Thumbnail ছবি অথবা URL দিন।");
+
+   finalImageUrl=imageUrlInput;
+   if(imageFile){
+    setUploadProgress(5,"Thumbnail আপলোড হচ্ছে...");
+    const resThumb=await uploadFileToStorageWithProgress(imageFile,"thumbnails",activeSession.access_token,p=>{
+     setUploadProgress(5+p*0.25,"Thumbnail আপলোড হচ্ছে...");
+    });
+    finalImageUrl=resThumb.publicUrl;
+   }
+   thumbPublicUrl=finalImageUrl;
+
+   finalFileUrl=videoUrlInput;
+   if(videoFile){
+    setUploadProgress(30,"Video আপলোড হচ্ছে...");
+    const resVideo=await uploadFileToStorageWithProgress(videoFile,"videos",activeSession.access_token,p=>{
+     setUploadProgress(30+p*0.65,"Video আপলোড হচ্ছে...");
+    });
+    finalFileUrl=resVideo.publicUrl;
+    primaryStoragePath=resVideo.storagePath;
+   }
+  }else if(type==="shorts"){
+   if(!videoFile && !videoUrlInput) throw new Error("Shorts ভিডিও ফাইল অথবা URL দিন।");
+
+   finalFileUrl=videoUrlInput;
+   if(videoFile){
+    setUploadProgress(5,"Shorts আপলোড হচ্ছে...");
+    const resShort=await uploadFileToStorageWithProgress(videoFile,"shorts",activeSession.access_token,p=>{
+     setUploadProgress(5+p*0.9,"Shorts আপলোড হচ্ছে...");
+    });
+    finalFileUrl=resShort.publicUrl;
+    primaryStoragePath=resShort.storagePath;
+   }
+  }else{
+   if(!imageFile && !imageUrlInput) throw new Error("ছবি ফাইল অথবা Photo URL দিন।");
+
+   finalImageUrl=imageUrlInput;
+   if(imageFile){
+    setUploadProgress(5,"Photo আপলোড হচ্ছে...");
+    const resPhoto=await uploadFileToStorageWithProgress(imageFile,"photos",activeSession.access_token,p=>{
+     setUploadProgress(5+p*0.9,"Photo আপলোড হচ্ছে...");
+    });
+    finalImageUrl=resPhoto.publicUrl;
+    primaryStoragePath=resPhoto.storagePath;
+   }
+   finalFileUrl=finalImageUrl;
+  }
+
+  setUploadProgress(96,"Database-এ সংরক্ষণ হচ্ছে...");
+  const {error:insertError}=await adminSupabase
+   .from(SUPABASE_CONFIG.table)
+   .insert({
+    title,
+    channel,
+    type,
+    image_url:finalImageUrl,
+    file_url:finalFileUrl
+   });
+  if(insertError){
+   throw new Error(insertError.message||"Database সংরক্ষণ ব্যর্থ হয়েছে");
+  }
+
+  // Optional description log in video_uploads if permitted (non-blocking)
+  if(description && (type==="video"||type==="shorts")){
+   await adminSupabase
+    .from("video_uploads")
+    .insert({
+     title,
+     description,
+     category:type,
+     thumbnail_url:thumbPublicUrl||finalImageUrl||"",
+     storage_path:primaryStoragePath||finalFileUrl||"",
+     created_by:activeSession.user.id
+    })
+    .catch(()=>{});
+  }
+
+  setUploadProgress(100,"সম্পন্ন!");
+  document.getElementById("uploadTitle").value="";
+  document.getElementById("uploadDescription").value="";
+  document.getElementById("uploadVideoFile").value="";
+  document.getElementById("uploadVideoUrl").value="";
+  document.getElementById("uploadImageFile").value="";
+  document.getElementById("uploadImageUrl").value="";
+  await loadContentFromSupabase();
+  showAdminMessage("success","কনটেন্ট সফলভাবে আপলোড ও প্রকাশিত হয়েছে!");
+ }catch(err){
+  showAdminMessage("error",err.message||"আপলোড ব্যর্থ হয়েছে");
+ }finally{
+  submitBtn.disabled=false;
+ }
+}
+
+function renderAdminManageList(){
+ if(!isAdminVerified) return;
+ const listEl=document.getElementById("adminManageList");
+ const filter=document.getElementById("manageFilter").value;
+ const combined=[];
+ if(filter==="all"||filter==="video"){
+  videos.forEach(item=>combined.push({kind:"Video",item}));
+ }
+ if(filter==="all"||filter==="shorts"){
+  shorts.forEach(item=>combined.push({kind:"Shorts",item}));
+ }
+ if(filter==="all"||filter==="photo"){
+  photos.forEach(item=>combined.push({kind:"Photo",item}));
+ }
+ if(combined.length===0){
+  listEl.innerHTML='<p style="color:#94a3b8;font-size:13px;text-align:center;padding:18px;">কোনো কনটেন্ট পাওয়া যায়নি।</p>';
+  return;
+ }
+ listEl.innerHTML=combined.map(entry=>{
+  const id=String(entry.item.id);
+  const domId="media_"+id;
+  return `
+  <div class="manage-item">
+   <div class="manage-item-head">
+    <div class="manage-item-info">
+     <h4>${safe(entry.item.title||"Untitled")}</h4>
+     <p>${safe(entry.item.channel||"Islam Video")}</p>
+    </div>
+    <span class="manage-badge">${entry.kind}</span>
+   </div>
+   <div class="manage-actions">
+    <button type="button" style="background:#2557c9;" onclick="toggleEditItem('${safe(domId)}')">Edit</button>
+    <button type="button" style="background:#dc2626;" onclick="deleteContentItem('${safe(id)}')">Delete</button>
+   </div>
+   <div class="manage-edit-box" id="edit_${safe(domId)}">
+    <div class="admin-field">
+     <label>New Title</label>
+     <input type="text" id="edit_title_${safe(domId)}" value="${safe(entry.item.title||"")}">
+    </div>
+    <div class="admin-field">
+     <label>New Channel Name</label>
+     <input type="text" id="edit_channel_${safe(domId)}" value="${safe(entry.item.channel||"Islam Video")}">
+    </div>
+    <button type="button" class="admin-btn" onclick="saveEditedItem('${safe(id)}','${safe(domId)}')">Save Changes</button>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function toggleEditItem(domId){
+ const el=document.getElementById("edit_"+domId);
+ if(el) el.classList.toggle("show");
+}
+
+async function saveEditedItem(id,domId){
+ if(!adminSupabase||!adminSession||!isAdminVerified) return;
+ const title=document.getElementById("edit_title_"+domId).value.trim();
+ const channel=document.getElementById("edit_channel_"+domId).value.trim()||"Islam Video";
+ if(!title){
+  showAdminMessage("error","Title খালি রাখা যাবে না।");
+  return;
+ }
+ try{
+  const {error}=await adminSupabase
+   .from(SUPABASE_CONFIG.table)
+   .update({title,channel})
+   .eq("id",id);
+  if(error) throw error;
+  await loadContentFromSupabase();
+  showAdminMessage("success","কনটেন্ট সফলভাবে আপডেট হয়েছে!");
+ }catch(err){
+  showAdminMessage("error",err.message||"আপডেট ব্যর্থ হয়েছে");
+ }
+}
+
+function extractStoragePathFromPublicUrl(publicUrl){
+ if(!publicUrl) return null;
+ const marker=`/storage/v1/object/public/${SUPABASE_CONFIG.bucket}/`;
+ const idx=String(publicUrl).indexOf(marker);
+ if(idx===-1) return null;
+ return decodeURIComponent(String(publicUrl).slice(idx+marker.length));
+}
+
+async function deleteContentItem(id){
+ if(!adminSupabase||!adminSession||!isAdminVerified) return;
+ if(!confirm("আপনি কি নিশ্চিতভাবে এটি মুছে ফেলতে চান?")) return;
+ try{
+  const target=[...videos,...shorts,...photos].find(x=>String(x.id)===String(id));
+  const {error}=await adminSupabase
+   .from(SUPABASE_CONFIG.table)
+   .delete()
+   .eq("id",id);
+  if(error) throw error;
+  if(target){
+   const paths=[
+    extractStoragePathFromPublicUrl(target.url),
+    extractStoragePathFromPublicUrl(target.image)
+   ].filter(Boolean);
+   if(paths.length>0){
+    await adminSupabase.storage.from(SUPABASE_CONFIG.bucket).remove(paths).catch(()=>{});
+   }
+  }
+  await loadContentFromSupabase();
+  showAdminMessage("success","সফলভাবে মুছে ফেলা হয়েছে!");
+ }catch(err){
+  showAdminMessage("error",err.message||"মুছে ফেলা যায়নি");
+ }
+}
+
+/* =================================
+   ANDROID BACK BUTTON HELPER
+================================= */
+function handleAndroidBack(){
+ const viewer=document.getElementById("photoViewer");
+ if(viewer.classList.contains("show")){
+  closePhoto();
+  return true;
+ }
+ const userModal=document.getElementById("userAuthModal");
+ if(userModal.classList.contains("show")){
+  closeUserModal();
+  return true;
+ }
+ const adminModal=document.getElementById("adminModal");
+ if(adminModal.classList.contains("show")){
+  closeAdminPanel();
+  return true;
+ }
+ const playerPage=document.getElementById("playerPage");
+ if(playerPage.classList.contains("active")){
+  goBack();
+  return true;
+ }
+ const homePage=document.getElementById("homePage");
+ if(!homePage.classList.contains("active")){
+  const homeBtn=document.querySelector('.nav-btn[onclick*="homePage"]');
+  showPage("homePage",homeBtn);
+  return true;
+ }
+ return false;
+}
+
+/* =================================
+   INITIALIZE
+================================= */
+function renderAll(){
+ renderHome();
+ renderShorts();
+ renderPhotos();
+ renderVideoGrid();
+}
+renderAll();
+(async function initIslamVideo(){
+ initSupabaseClients();
+ await Promise.all([restorePublicSession(), restoreAdminSession()]);
+ await loadContentFromSupabase();
+})();
+</script></body></html>
